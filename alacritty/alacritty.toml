@@ -55,3 +55,8 @@ import = ["/Users/tslsun/.config/alacritty/theme/tokyo-night.toml"]
 key = "Return"
 mods = "Shift"
 chars = "\u001B\r"
+
+[[keyboard.bindings]]
+key = 4 # Physical H key on macOS
+mods = "Alt"
+chars = "\u0001h"
