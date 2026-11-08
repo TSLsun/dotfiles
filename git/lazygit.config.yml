@@ -3,7 +3,10 @@
 git:
   diffRenderers:
     - colorArg: always
-      command: delta --dark --paging=never
+      command: |
+        delta --dark --paging=never \
+              --hyperlinks \
+              --hyperlinks-file-link-format="lazygit-edit://{path}:{line}"
 keybinding:
   universal:
     appendNewline: '<tab>'
