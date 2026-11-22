@@ -24,3 +24,5 @@
 
 [include]
     path = ~/.gitconfig_work
+[init]
+	defaultBranch = main
