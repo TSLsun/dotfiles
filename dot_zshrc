@@ -172,7 +172,7 @@ fi
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
-### Work-specific config (from dotfiles-private or manual — never in this repo)
+### Work-specific config (from the work overlay repo or manual — never in this repo)
 [ -f ~/.zshrc_work ] && source ~/.zshrc_work
 
 ### Machine-local secrets — API keys, tokens (never in any repo)

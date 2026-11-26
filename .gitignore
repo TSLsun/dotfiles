@@ -1,10 +1,6 @@
 .DS_Store
-.claude/worktrees/
 *.swp
-log/*.log
 
-# Machine-local overrides — never commit these
-shell/zshrc_local
-git/gitconfig_local
-Brewfile.local
-install.local.yaml
+# machine-local Claude state — never track
+dot_claude/settings.local.json
+.claude/worktrees/

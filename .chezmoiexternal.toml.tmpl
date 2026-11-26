@@ -1,0 +1,26 @@
+# Repos and tools chezmoi clones for you. `chezmoi apply` clones if missing and
+# pulls (fast-forward only) at most once per refreshPeriod.
+
+{{- /* Private skills repo: only from the private source (the public mirror has no dot_claude/). */}}
+{{- if stat (joinPath .chezmoi.sourceDir "dot_claude") }}
+["Repos/skills"]
+  type = "git-repo"
+  url = "git@github.com:TSLsun/skills.git"
+  refreshPeriod = "168h"
+  pull.args = ["--ff-only"]
+{{- end }}
+
+[".tmux/plugins/tpm"]
+  type = "git-repo"
+  url = "https://github.com/tmux-plugins/tpm.git"
+  refreshPeriod = "720h"
+  pull.args = ["--ff-only"]
+{{- if and .work .workRepo }}
+
+# Work overlay: company-hosted repo with its own install script; never stored here.
+["Repos/dotfiles-work"]
+  type = "git-repo"
+  url = {{ .workRepo | quote }}
+  refreshPeriod = "168h"
+  pull.args = ["--ff-only"]
+{{- end }}

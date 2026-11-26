@@ -1,0 +1,10 @@
+#!/bin/sh
+# Reruns only when a Brewfile changes (chezmoi tracks the hashes below).
+# Brewfile hash: {{ include "dot_config/Brewfile" | sha256sum }}
+set -e
+command -v brew >/dev/null || { echo "brew not installed — skipping brew bundle"; exit 0; }
+
+brew bundle --no-upgrade --file "$HOME/.config/Brewfile"
+[ -f "$HOME/.config/Brewfile.local" ] && brew bundle --no-upgrade --file "$HOME/.config/Brewfile.local"
+[ -f "$HOME/.config/Brewfile.work" ] && brew bundle --no-upgrade --file "$HOME/.config/Brewfile.work"
+exit 0

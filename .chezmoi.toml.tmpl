@@ -1,0 +1,16 @@
+{{- /* Asked once per machine on `chezmoi init`; answers are kept in ~/.config/chezmoi/chezmoi.toml. */ -}}
+{{- $name  := promptStringOnce . "name"  "Git name" -}}
+{{- $email := promptStringOnce . "email" "Git email" -}}
+{{- $work  := promptBoolOnce   . "work"  "Work machine (true/false)" -}}
+{{- $workRepo := "" -}}
+{{- if $work -}}
+{{-   $workRepo = promptStringOnce . "workRepo" "Work overlay repo URL (empty to skip)" -}}
+{{- end -}}
+sourceDir = {{ .chezmoi.sourceDir | quote }}
+mode = "symlink"
+
+[data]
+  name = {{ $name | quote }}
+  email = {{ $email | quote }}
+  work = {{ $work }}
+  workRepo = {{ $workRepo | quote }}

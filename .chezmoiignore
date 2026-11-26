@@ -1,0 +1,14 @@
+# Repo-only files — not installed into $HOME
+README.md
+AGENTS.md
+LICENSE
+vendor-skills.txt
+.public-paths
+.github
+public
+
+{{- if ne .chezmoi.os "darwin" }}
+Library
+.config/yabai
+.config/skhd
+{{- end }}
